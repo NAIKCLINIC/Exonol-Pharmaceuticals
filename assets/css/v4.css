@@ -333,3 +333,26 @@ a.hc-chip:hover{background:#EEF4F8;transform:translateY(-2px)}
 .hero-media:has(.hero-scene.ready)>img{display:none}
 .page-company .hero-card::after,.page-international .hero-card::after{background:linear-gradient(90deg,rgba(3,14,20,.78) 0%,rgba(3,14,20,.35) 38%,rgba(3,14,20,0) 60%),linear-gradient(0deg,rgba(3,14,20,.82) 0%,rgba(3,14,20,.25) 34%,transparent 52%)}
 @media (max-width:760px){.page-company .hero-card::after,.page-international .hero-card::after{background:linear-gradient(0deg,rgba(3,14,20,.95) 0%,rgba(3,14,20,.78) 45%,rgba(3,14,20,.42) 100%)}}
+
+/* CPHI India 2026 gallery (International page) */
+.ev.ev-wide{grid-template-columns:1fr;align-items:start}
+.ev-wide .ev-text{max-width:760px}
+.ev-wide h3{font-size:clamp(28px,3vw,44px)}
+.ev .ev-meta{color:var(--green-d);font-weight:600;font-size:15px;margin:0 0 12px}
+.cphi-gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px;grid-template-areas:"a a i j" "a a i j" "g g b c" "k d h h" "k e f f"}
+.cphi-gal figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#eef2f4}
+.cphi-gal a{display:block;width:100%;height:100%;cursor:zoom-in}
+.cphi-gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cphi-gal figure:hover img{transform:scale(1.04)}
+.cphi-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13px;line-height:1.35;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
+.cg-01{grid-area:a}.cg-02{grid-area:b}.cg-03{grid-area:c}.cg-04{grid-area:d}.cg-05{grid-area:e}.cg-06{grid-area:f}.cg-07{grid-area:g}.cg-08{grid-area:h}.cg-09{grid-area:i}.cg-10{grid-area:j}.cg-11{grid-area:k}
+@media (max-width:980px){.cphi-gal{grid-auto-rows:170px}}
+@media (max-width:760px){.cphi-gal{grid-template-columns:1fr 1fr;grid-template-areas:none;grid-auto-rows:auto}.cphi-gal figure{grid-area:auto;aspect-ratio:1}.cphi-gal .cg-01{grid-column:1/3;aspect-ratio:4/3}.cphi-gal figcaption{font-size:12px;padding:20px 10px 8px}}
+.lbx{position:fixed;inset:0;z-index:1000;background:rgba(6,14,20,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 20px}
+.lbx.open{display:flex}
+.lbx img{max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;border-radius:8px}
+.lbx p{color:#e6eef2;font-size:14px;margin:14px 0 0;text-align:center}
+.lbx button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:24px;line-height:46px;cursor:pointer}
+.lbx button:hover,.lbx button:focus-visible{background:rgba(255,255,255,.26)}
+.lbx .lb-x{top:14px;right:14px}.lbx .lb-p{left:12px;top:50%;transform:translateY(-50%)}.lbx .lb-n{right:12px;top:50%;transform:translateY(-50%)}
+@media (max-width:760px){.lbx{padding:56px 10px 16px}.lbx .lb-p,.lbx .lb-n{top:auto;bottom:14px;transform:none}}
