@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Concept A · Living Helix | Exonol Pharmaceuticals</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=20261218"><link rel="stylesheet" href="assets/css/v4.css?v=20261218">
+<style>
+:root{--navy:#03121c;--navy2:#062233;--g:#87C13F;--b:#0aa0e6}
+body.concept{background:var(--navy)}
+.cx-hero,.cx-story{color:#fff}
+.cx-h1 .wd{display:inline-block;white-space:nowrap}
+.cx-hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#0b3550 0%,var(--navy2) 38%,var(--navy) 75%)}
+.cx-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.cx-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 80%);pointer-events:none}
+.cx-hud{position:absolute;font:500 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);pointer-events:none}
+.cx-hud b{color:var(--g);font-weight:600}
+.cx-hud.tl{top:120px;left:clamp(20px,5vw,72px)}.cx-hud.tr{top:120px;right:clamp(20px,5vw,72px);text-align:right}
+.cx-copy{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(36px,8vh,90px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.cx-eyebrow{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);font-size:13px;color:rgba(255,255,255,.85)}
+.cx-eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.cx-h1{font-size:clamp(46px,7.4vw,118px);font-weight:500;letter-spacing:-.05em;line-height:.92;margin:18px 0 0}
+.cx-h1 .ch{display:inline-block;transform:translateY(.4em);filter:blur(10px);opacity:.001;animation:chin .9s cubic-bezier(.2,.8,.2,1) forwards}
+.cx-h1 .ac .ch,.cx-h1 .ac:not(:has(.ch)){background:linear-gradient(90deg,#b8f06a,#87C13F 60%,#2fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes chin{to{transform:none;filter:none;opacity:1}}
+.cx-side p{color:rgba(255,255,255,.75);font-size:17px;line-height:1.6;max-width:44ch;margin:0 0 22px}
+.cx-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.mag{position:relative;display:inline-flex;align-items:center;gap:12px;padding:14px 16px 14px 24px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.mag.pri{background:var(--g);color:#06202c;box-shadow:0 0 0 0 rgba(135,193,63,.0),0 10px 40px -10px rgba(135,193,63,.6)}
+.mag.pri:hover{box-shadow:0 0 0 6px rgba(135,193,63,.18),0 14px 50px -10px rgba(135,193,63,.8)}
+.mag.sec{border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.04);backdrop-filter:blur(10px)}
+.mag span.ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.85);color:#fff;font-size:14px}
+.mag.sec span.ar{background:#fff;color:#06202c}
+.cx-scroll{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font:500 10px ui-monospace,monospace;letter-spacing:.25em;color:rgba(255,255,255,.45)}
+/* scroll story */
+.cx-story{position:relative;height:260vh;background:var(--navy)}
+.cx-stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.cx-stick canvas{position:absolute;inset:0;width:100%;height:100%}
+.cx-say{position:relative;text-align:center;max-width:900px;padding:0 24px}
+.cx-say .k{font:500 12px ui-monospace,monospace;letter-spacing:.25em;color:var(--g)}
+.cx-say h2{font-size:clamp(34px,5vw,72px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin:14px 0}
+.cx-say p{color:rgba(255,255,255,.7);font-size:18px;max-width:52ch;margin:0 auto}
+.cx-say > *{transition:opacity .5s,transform .5s}
+.cx-note{position:fixed;left:16px;bottom:16px;z-index:50;background:#fff;color:#0B1F2A;border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.cx-note a{color:#005A90}
+@media (max-width:860px){.cx-copy{grid-template-columns:1fr;gap:18px}.cx-hud.tr{display:none}.cx-hud.tl{top:96px}}
+@media (prefers-reduced-motion:reduce){.cx-h1 .ch{animation:none;transform:none;filter:none;opacity:1}}
+</style>
+</head>
+<body class="concept">
+<script src="assets/js/layout.js?v=20261218" data-part="header" data-active="home" data-over="1"></script>
+<main>
+<section class="cx-hero" id="top">
+  <canvas id="helix" aria-hidden="true"></canvas>
+  <div class="cx-grid"></div>
+  <div class="cx-hud tl">Sequence <b>EX-ON</b><br>Coding region · active</div>
+  <div class="cx-hud tr">Exonol Pharmaceuticals<br>Lucknow · Mumbai · India</div>
+  <div class="cx-copy">
+    <div>
+      <span class="cx-eyebrow"><i></i>Exonol Pharmaceuticals · India</span>
+      <h1 class="cx-h1" data-split>Coding a <span class="ac">Healthier</span> Tomorrow</h1>
+    </div>
+    <div class="cx-side">
+      <p>Patient-focused, high-quality medicines. Only what is essential, engineered for efficacy.</p>
+      <div class="cx-ctas">
+        <a class="mag pri" href="divisions.html">Our Divisions <span class="ar">↗</span></a>
+        <a class="mag sec" href="company.html">The Exonol story <span class="ar">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="cx-scroll">SCROLL</div>
+</section>
+
+<section class="cx-story" aria-label="What the name Exonol means">
+  <div class="cx-stick">
+    <canvas id="splice" aria-hidden="true"></canvas>
+    <div class="cx-say" id="say">
+      <div class="k">01 · THE STRAND</div>
+      <h2>DNA holds the whole library.</h2>
+      <p>Most of it is never read. Only some regions carry the instructions that become proteins.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div class="cx-note">Concept A · Living Helix · <a href="concepts.html">all concepts</a></div>
+<script src="assets/js/layout.js?v=20261218" data-part="footer" data-page="home"></script>
+<script src="assets/js/main.js?v=20261218"></script>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* split headline into characters */
+  const h = document.querySelector('[data-split]');
+  let k = 0;
+  const wrap = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; } const wd = document.createElement('span'); wd.className = 'wd'; [...w].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.animationDelay = (0.25 + k++ * 0.035) + 's'; s.textContent = c; wd.appendChild(s); }); f.appendChild(wd); }); n.replaceWith(f); } else [...n.childNodes].forEach(wrap); };
+  [...h.childNodes].forEach(wrap);
+
+  /* magnetic buttons */
+  document.querySelectorAll('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => b.style.transform = '');
+  });
+
+  /* 3D particle helix (no libraries) */
+  function helix(cv, opts) {
+    const ctx = cv.getContext('2d');
+    let W, H, dpr, on = true, mx = 0, my = 0, tmx = 0, tmy = 0;
+    const N = opts.n, G = [135, 193, 63], B = [10, 160, 230];
+    function size() { dpr = Math.min(1.6, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
+    new IntersectionObserver(([e]) => on = e.isIntersecting).observe(cv);
+    const dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), z: Math.random(), s: Math.random() * 1.4 + .3 }));
+    function frame(t) {
+      t /= 1000; mx += (tmx - mx) * .05; my += (tmy - my) * .05;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const prog = opts.progress ? opts.progress() : 0;
+      // dust
+      for (const d of dust) { const y = (d.y + t * .01 * d.s) % 1; ctx.fillStyle = `rgba(150,220,255,${.08 + d.z * .18})`; ctx.beginPath(); ctx.arc(d.x * W + mx * 30 * d.z, y * H, d.s, 0, 7); ctx.fill(); }
+      const cx = W * opts.cx, cy = H * opts.cy + my * 30, len = W * opts.len, R = Math.min(H * .2, 150) * opts.r, f = 2600;
+      const tilt = -0.32 + mx * .5, spin = t * .6;
+      const pts = [];
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1) - .5, a = u * Math.PI * 7 + spin;
+        const intron = opts.introns && opts.introns(i);
+        const drop = intron ? prog : 0;
+        for (let s = 0; s < 2; s++) {
+          const ang = a + s * Math.PI;
+          let x = u * len, y = Math.sin(ang) * R, z = Math.cos(ang) * R;
+          const yy = y * Math.cos(tilt) - x * Math.sin(tilt) * .25;
+          y = yy + drop * (160 + (i % 5) * 40); z += drop * 60;
+          const sc = f / (f + z);
+          pts.push({ i, s, x: cx + x * sc, y: cy + y * sc, z, sc, intron, drop });
+        }
+      }
+      pts.sort((a, b) => b.z - a.z);
+      // rungs
+      for (let i = 0; i < N; i += 2) {
+        const p = pts.filter(q => q.i === i); if (p.length < 2) continue;
+        const a = p[0], b = p[1], depth = (a.z + b.z) / 2 / R, al = (.12 + (1 - depth) * .12) * (1 - a.drop);
+        if (al <= 0.01) continue;
+        const gr = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+        gr.addColorStop(0, `rgba(${G},${al})`); gr.addColorStop(1, `rgba(${B},${al})`);
+        ctx.strokeStyle = gr; ctx.lineWidth = 1.2 * a.sc; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      // backbones
+      for (let s = 0; s < 2; s++) {
+        const line = pts.filter(q => q.s === s && !q.drop).sort((a, b) => a.i - b.i);
+        ctx.strokeStyle = s ? 'rgba(10,160,230,.35)' : 'rgba(135,193,63,.35)'; ctx.lineWidth = 2;
+        ctx.beginPath(); line.forEach((q, j) => (j && q.i - line[j - 1].i === 1) ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)); ctx.stroke();
+      }
+      // beads
+      for (const p of pts) {
+        const c = p.s ? B : G, al = (.35 + (1 - p.z / R) * .35) * (1 - p.drop * .9), r = (p.intron ? 2.2 : 3.2) * p.sc;
+        if (!p.intron) { ctx.fillStyle = `rgba(${c},${al * .25})`; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, 7); ctx.fill(); }
+        ctx.fillStyle = p.intron ? `rgba(180,200,215,${al * .6})` : `rgba(${c},${al})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill();
+      }
+    }
+    if (reduce) { frame(4000); return; }
+    let last = 0;
+    (function loop(now) { requestAnimationFrame(loop); if (!on || document.hidden || now - last < 30) return; last = now; frame(now); })(0);
+  }
+  helix(document.getElementById('helix'), { n: 140, cx: .62, cy: innerWidth < 860 ? .3 : .42, len: 1.15, r: 1 });
+
+  /* scroll story: introns fall away, exons remain */
+  const story = document.querySelector('.cx-story'), say = document.getElementById('say');
+  const steps = [
+    ['01 · THE STRAND', 'DNA holds the whole library.', 'Most of it is never read. Only some regions carry the instructions that become proteins.'],
+    ['02 · THE SPLICE', 'The non-essential is cut away.', 'Introns are removed. What remains is the exon, the coding region that does the work.'],
+    ['03 · EXONOL', 'Only what is essential.', 'We named Exonol after that idea: medicines engineered for efficacy, nothing extra.']];
+  let cur = -1;
+  const prog = () => { const r = story.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+  helix(document.getElementById('splice'), { n: 110, cx: .5, cy: .5, len: 1.25, r: .9, progress: () => Math.min(1, Math.max(0, (prog() - .3) / .4)), introns: i => (Math.floor(i / 11) % 2 === 1) });
+  addEventListener('scroll', () => {
+    const s = Math.min(2, Math.floor(prog() * 3)); if (s === cur) return; cur = s;
+    [...say.children].forEach(c => { c.style.opacity = 0; c.style.transform = 'translateY(14px)'; });
+    setTimeout(() => { say.children[0].textContent = steps[s][0]; say.children[1].textContent = steps[s][1]; say.children[2].textContent = steps[s][2]; [...say.children].forEach(c => { c.style.opacity = 1; c.style.transform = 'none'; }); }, 260);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
