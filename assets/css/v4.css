@@ -101,7 +101,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .region .link-arrow{margin-top:auto;padding-top:8px;color:var(--green)}
 .stk{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:var(--radius-sm);background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s}
 .stk:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.stk h4{font-size:22px;letter-spacing:-.02em;margin-top:6px}
+.stk :is(h3,h4){font-size:22px;letter-spacing:-.02em;margin-top:6px}
 .stk span{color:var(--muted);font-size:15px}
 .stk .tel{color:var(--ink);font-weight:500}
 .stk .link-arrow{margin-top:auto;padding-top:8px;color:var(--blue)}
@@ -218,7 +218,7 @@ figure[data-ph]:hover img{transform:scale(1.04)}
 /* ---------- clinical applications by specialty ---------- */
 .spc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;align-items:start}
 .spc{padding:28px;border-radius:var(--radius-sm);background:#fff;border:1px solid var(--line)}
-.spc h4{font-size:21px;letter-spacing:-.02em;line-height:1.25;margin-bottom:14px;color:var(--blue)}
+.spc :is(h3,h4){font-size:21px;letter-spacing:-.02em;line-height:1.25;margin-bottom:14px;color:var(--blue)}
 .spc p{font-size:15px;color:var(--ink-2);line-height:1.6}
 .spc ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .spc li{position:relative;padding-left:18px;font-size:15px;color:var(--ink-2);line-height:1.55}
@@ -291,7 +291,7 @@ a.hc-chip:hover{background:#EEF4F8;transform:translateY(-2px)}
 .xf-soc a:hover{background:var(--green);color:#0A3533;transform:translateY(-2px)}
 .xf-soc svg{width:17px;height:17px}
 .xf-col{display:flex;flex-direction:column;gap:11px}
-.xf-col h5{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px}
+.xf-col :is(h2,h5){font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px}
 .xf-col a{font-size:14.5px;color:rgba(255,255,255,.82);transition:color .2s;width:fit-content}
 .xf-col a:hover{color:var(--green)}
 .xf-ct span{font-size:14px;line-height:1.55;color:rgba(255,255,255,.6)}
@@ -330,7 +330,7 @@ a.hc-chip:hover{background:#EEF4F8;transform:translateY(-2px)}
 /* ---------- Animated page banners (assets/js/banners.js) ---------- */
 .hero-scene{position:absolute;inset:0;overflow:hidden}
 .hero-scene>svg,.hero-scene>canvas{display:block;width:100%;height:100%}
-.hero-media:has(.hero-scene.ready)>img{display:none}
+.hero-media:has(.hero-scene.ready)>img,.hero-media:has(.hero-scene.ready)>picture>img{display:none}
 .page-company .hero-card::after,.page-international .hero-card::after{background:linear-gradient(90deg,rgba(3,14,20,.78) 0%,rgba(3,14,20,.35) 38%,rgba(3,14,20,0) 60%),linear-gradient(0deg,rgba(3,14,20,.82) 0%,rgba(3,14,20,.25) 34%,transparent 52%)}
 @media (max-width:760px){.page-company .hero-card::after,.page-international .hero-card::after{background:linear-gradient(0deg,rgba(3,14,20,.95) 0%,rgba(3,14,20,.78) 45%,rgba(3,14,20,.42) 100%)}}
 
@@ -369,3 +369,5 @@ a.hc-chip:hover{background:#EEF4F8;transform:translateY(-2px)}
 .ev .ev-credit a{color:inherit;text-decoration:underline}
 @media (max-width:980px){.gal3{grid-auto-rows:170px}}
 @media (max-width:760px){.gal3{grid-template-columns:1fr 1fr;grid-template-areas:none;grid-auto-rows:auto}.gal3 figure{grid-area:auto;aspect-ratio:1}.gal3 .g3-1{grid-column:1/3;aspect-ratio:4/3}.gal3 figcaption{font-size:12px;padding:20px 10px 8px}}
+
+picture{display:contents}

@@ -19,10 +19,15 @@
   /* run a frame function while the host is on screen */
   function runner(host, frame, stillAt) {
     let on = true, raf = 0, t0 = performance.now();
-    const loop = now => { raf = requestAnimationFrame(loop); if (on && !document.hidden) frame((now - t0) / 1000); };
+    /* about 30 frames a second, only while on screen, and only after the page has finished loading */
+    let last = 0;
+    const loop = now => { raf = requestAnimationFrame(loop); if (!on || document.hidden || now - last < 32) return; last = now; frame((now - t0) / 1000); };
     if (reduce) { frame(stillAt); return; }
+    frame(stillAt);
     new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(host);
-    raf = requestAnimationFrame(loop);
+    const go = () => { t0 = performance.now() - stillAt * 1000; raf = requestAnimationFrame(loop); };
+    const later = () => ('requestIdleCallback' in window) ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300);
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
   }
 
   /* ======================= COMPANY: packing & shipping ======================= */

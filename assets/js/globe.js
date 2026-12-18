@@ -1,9 +1,19 @@
-/* Exonol — rotating globe on the home page (d3-geo + world-atlas, loaded from a CDN).
+/* Exonol — rotating globe on the home page (d3-geo + world-atlas, self-hosted in assets/vendor and
+   loaded only when the globe is about to scroll into view).
    Countries come from the list in index.html: <li data-country="356" data-ll="78.9,22.5">
    data-country = ISO 3166 numeric code, data-ll = longitude,latitude for the marker. */
 (function () {
   const box = document.querySelector('[data-globe]');
   if (!box) return;
+  const V = 'assets/vendor/';
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = V + src; s.async = false; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const boot = () => Promise.all(['d3-array.min.js', 'd3-geo.min.js', 'topojson-client.min.js'].map(load)).then(init, () => box.classList.add('no-globe'));
+  if ('IntersectionObserver' in window) {
+    const lo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { lo.disconnect(); boot(); } }, { rootMargin: '600px 0px' });
+    lo.observe(box);
+  } else boot();
+
+  function init() {
   const items = [...document.querySelectorAll('[data-country]')];
   if (!window.d3 || !window.topojson) { box.classList.add('no-globe'); return; }
 
@@ -76,7 +86,7 @@
     const to = [-p.ll[0], -p.ll[1] * 0.75, 0];
     let from = rot.slice();
     from[0] = ((from[0] - to[0] + 540) % 360) - 180 + to[0];   /* take the short way round */
-    anim = { t: performance.now(), f: d3.interpolate(from, to) };
+    anim = { t: performance.now(), f: (k => [0, 1, 2].map(i => from[i] + (to[i] - from[i]) * k)) };
     if (reduce) { rot = to; anim = null; }
     start();
   }
@@ -103,7 +113,7 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }, { threshold: 0.05 }).observe(box);
   draw(performance.now());
 
-  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')
+  fetch(V + 'countries-110m.json')
     .then(r => r.json())
     .then(w => {
       land = topojson.feature(w, w.objects.land);
@@ -112,4 +122,5 @@
       draw(performance.now());
     })
     .catch(() => box.classList.add('ready'));
+  }
 })();

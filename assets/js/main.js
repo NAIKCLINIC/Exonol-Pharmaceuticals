@@ -59,7 +59,9 @@
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  $$('[data-reveal]').forEach(el => io.observe(el));
+  /* elements already on screen at load reveal straight away (keeps the first paint fast) */
+  const vh0 = window.innerHeight;
+  $$('[data-reveal]').forEach(el => { if (el.getBoundingClientRect().top < vh0 * 0.92) el.classList.add('in'); else io.observe(el); });
 
   /* ---------- Scroll-fill statement (Redcare) ---------- */
   const fill = $('.fill-text');

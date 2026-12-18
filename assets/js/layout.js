@@ -101,9 +101,9 @@
             '<a href="#" data-link="facebook" aria-label="Exonol on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2H14c-3.3 0-4 2.4-4 4v2.5H7.5V12H10v10h4V12h3l.5-3.5z"/></svg></a>' +
             '<a href="' + CFG.whatsapp + '" target="_blank" rel="noopener" aria-label="Chat with Exonol on WhatsApp">' + ic('wa') + '</a>' +
             '<a href="mailto:' + CFG.email + '" aria-label="Email Exonol">' + ic('ml') + '</a></div></div>' +
-        '<div class="xf-col"><h5>Company</h5>' + L(CO) + '</div>' +
-        '<div class="xf-col"><h5>Medicines</h5>' + L(MD) + '</div>' +
-        '<div class="xf-col xf-ct"><h5>Get in touch</h5>' +
+        '<div class="xf-col"><h2>Company</h2>' + L(CO) + '</div>' +
+        '<div class="xf-col"><h2>Medicines</h2>' + L(MD) + '</div>' +
+        '<div class="xf-col xf-ct"><h2>Get in touch</h2>' +
           '<a href="mailto:' + CFG.email + '">' + CFG.email + '</a><a href="tel:' + CFG.tel + '">' + CFG.phone + '</a>' +
           '<span>C-20, G-Block, WeWork Enam Sambhav, Bandra Kurla Complex, Mumbai – 400051</span></div>' +
       '</div>' +
