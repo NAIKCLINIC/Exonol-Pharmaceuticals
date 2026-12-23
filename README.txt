@@ -31,10 +31,11 @@ Where to edit things
 
 Files still to add
   assets/img/events/cphi-1..3.jpg (iPHEX photos added)      (optional: assets/img/linkedin-banner.jpg)
-  assets/img/careers/life-1..5.jpg
+  Careers photos: the empty photo row was removed in Dec 2026. Add real photos before bringing it back.
 
 Before going live
-  1. Forms open the visitor's email app addressed to contact@exonolpharma.com. Connect a form service or
+  1. Forms open the visitor's email app addressed to contact@exonolpharma.com, with a WhatsApp link as backup. Connect a form service or
      backend to store enquiries and accept CV uploads directly.
-  2. Add a real Facebook URL in assets/js/layout.js (LinkedIn is set), plus Terms and Privacy pages.
+  2. Add a real Facebook URL in assets/js/layout.js (LinkedIn is set; the icon shows only once the URL is there).
+     Write Terms and Privacy pages, then add their links back to the footer.
   3. The home-page globe loads d3 and the world map from cdn.jsdelivr.net.

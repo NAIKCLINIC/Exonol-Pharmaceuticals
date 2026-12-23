@@ -120,17 +120,17 @@
       const subject = encodeURIComponent(f.dataset.subject || 'Website enquiry — Exonol Pharmaceuticals');
       const body = encodeURIComponent(lines.join('\n'));
       const ok = $('.form-ok', f.parentElement) || $('.form-ok', f);
-      if (ok) ok.classList.add('show');
-      if (PREVIEW) { if (ok) ok.lastChild.textContent = `Message ready. On the live site this opens an email to ${to} (preview does not send email).`; }
-      else window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-      f.reset();
+      if (ok) {
+        ok.classList.add('show');
+        const wa = 'https://wa.me/' + (EX.tel || '+917393044779').replace(/\D/g, '') + '?text=' + encodeURIComponent((f.dataset.subject || 'Website enquiry') + '\n' + lines.join('\n'));
+        const a = document.createElement('a'); a.href = wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'send it on WhatsApp';
+        ok.lastChild.textContent = '';
+        const m = document.createElement('span'); m.append('Your email app should open now. Please press Send there. If nothing opens, ', a, '.');
+        [...ok.querySelectorAll('span')].forEach(x => x.remove()); ok.append(m);
+      }
+      if (!PREVIEW) window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
     });
   });
-  $$('form[data-news]').forEach(f => f.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const b = $('button', f); b.textContent = 'Subscribed ✓';
-    setTimeout(() => { b.textContent = 'Subscribe'; f.reset(); }, 2600);
-  }));
 
   /* ---------- Back to top & year ---------- */
   $$('.to-top').forEach(b => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
