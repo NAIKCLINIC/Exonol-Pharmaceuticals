@@ -20,7 +20,7 @@
     store: 'https://store.exonolpharma.com/',
     profilePdf: 'assets/docs/exonol-company-profile.pdf',
     /* Address of the Google Workspace form service (contact@exonolpharma.com). Empty = the forms open the visitor's email app. */
-    formUrl: ''
+    formUrl: 'https://script.google.com/macros/s/AKfycbyLG_mLVOyzQ88i3y8pB8gJ5u8WNPdmQDGEzJGld6h5rCnzNJq3PiZ3FPBVfXuEB0K_Xg/exec'
   };
 
   /* ---- Logo artwork: vector paths from the official EXONOL logo file (.ai) ---- */
