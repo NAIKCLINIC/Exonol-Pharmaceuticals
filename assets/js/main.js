@@ -109,21 +109,49 @@
 
   /* ---------- Forms: compose an email to Exonol (no backend required) ---------- */
   $$('form[data-mail]').forEach(f => {
-    f.addEventListener('submit', (ev) => {
+    // Hidden field that people never see; automatic spam programs fill it in.
+    const trap = document.createElement('div');
+    trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
+    trap.setAttribute('aria-hidden', 'true');
+    trap.innerHTML = '<label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>';
+    f.appendChild(trap);
+    const opened = Date.now();
+    f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      if (!f.reportValidity()) return;
-      const to = f.dataset.to === 'careers' ? (EX.careersEmail || EX.email) : (EX.email || 'contact@exonolpharma.com');
-      const data = new FormData(f);
-      const lines = [];
-      for (const [k, v] of data.entries()) if (v && k !== 'consent') lines.push(`${k}: ${v}`);
-      if (f.dataset.to === 'careers') lines.push('', '(Please attach your CV — PDF or Word — before sending.)');
-      const subject = encodeURIComponent(f.dataset.subject || 'Website enquiry — Exonol Pharmaceuticals');
-      const body = encodeURIComponent(lines.join('\n'));
-      const ok = $('.form-ok', f.parentElement) || $('.form-ok', f);
-      if (ok) ok.classList.add('show');
-      if (PREVIEW) { if (ok) ok.lastChild.textContent = `Message ready. On the live site this opens an email to ${to} (preview does not send email).`; }
-      else window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-      f.reset();
+      if (!f.reportValidity() || f.dataset.busy) return;
+      const careers = f.dataset.to === 'careers';
+      const to = careers ? (EX.careersEmail || EX.email) : (EX.email || 'contact@exonolpharma.com');
+      const data = new FormData(f), lines = [];
+      for (const [k, v] of data.entries()) if (v && k !== 'consent' && k !== 'website') lines.push(`${k}: ${v}`);
+      const subject = f.dataset.subject || 'Website enquiry — Exonol Pharmaceuticals';
+      const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const wa = 'https://wa.me/' + (EX.tel || '+917393044779').replace(/\D/g, '') + '?text=' + encodeURIComponent(subject + '\n' + lines.join('\n'));
+      const box = $('.form-ok', f.parentElement) || $('.form-ok', f), btn = $('[type=submit]', f);
+      box.setAttribute('role', 'status');
+      const say = (htm) => {
+        const s = $('span[data-msg]', box) || box.appendChild(Object.assign(document.createElement('span'), {}));
+        s.setAttribute('data-msg', '');
+        [...box.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); });
+        s.innerHTML = htm; box.classList.add('show');
+      };
+      if (!EX.formUrl) { say('Your email app should open now with your message. If it does not, <a href="' + wa + '" target="_blank" rel="noopener">send it on WhatsApp</a>.'); if (!PREVIEW) window.location.href = mailto; return; }
+      f.dataset.busy = '1'; if (btn) btn.disabled = true; say('Sending…');
+      try {
+        const body = new URLSearchParams();
+        for (const [k, v] of data.entries()) body.append(k, v);
+        body.set('_form', careers ? 'Careers' : /international/i.test(subject) ? 'International' : 'Contact');
+        body.set('_page', location.pathname); body.set('_seconds', String(Math.round((Date.now() - opened) / 1000)));
+        const res = await fetch(EX.formUrl, { method: 'POST', body });
+        const out = await res.json();
+        if (!out || !out.ok) throw new Error('not saved');
+        f.reset();
+        say(careers
+          ? 'Thank you. We have your details. Please also email your CV (PDF or Word) to <a href="mailto:' + to + '?subject=' + encodeURIComponent('CV: ' + (data.get('Name') || '')) + '">' + to + '</a>.'
+          : 'Thank you. We have your message and will reply within one business day.');
+      } catch (e) {
+        say('Sorry, that did not go through. Your message is still here. Please <a href="' + wa + '" target="_blank" rel="noopener">send it on WhatsApp</a> or <a href="' + mailto + '">by email</a>.');
+      }
+      delete f.dataset.busy; if (btn) btn.disabled = false;
     });
   });
 

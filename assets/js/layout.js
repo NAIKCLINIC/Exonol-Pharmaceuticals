@@ -18,7 +18,9 @@
     linkedin: 'https://www.linkedin.com/company/exonol-pharmaceuticals/',
     facebook: '',
     store: 'https://store.exonolpharma.com/',
-    profilePdf: 'assets/docs/exonol-company-profile.pdf'
+    profilePdf: 'assets/docs/exonol-company-profile.pdf',
+    /* Address of the Google Workspace form service (contact@exonolpharma.com). Empty = the forms open the visitor's email app. */
+    formUrl: ''
   };
 
   /* ---- Logo artwork: vector paths from the official EXONOL logo file (.ai) ---- */
@@ -107,7 +109,7 @@
           '<a href="mailto:' + CFG.email + '">' + CFG.email + '</a><a href="tel:' + CFG.tel + '">' + CFG.phone + '</a>' +
           '<span>Registered office: C-20, G Block Road, WeWork, Bandra Kurla Complex, Bandra (East), Mumbai 400051</span><span>CIN: U47721MH2025PTC450188</span></div>' +
       '</div>' +
-      '<div class="xf-bottom"><span>© <span data-year>2026</span> Exonol Pharmaceuticals Pvt. Ltd. All rights reserved.</span>' +
+      '<div class="xf-bottom"><span>© <span data-year>2026</span> Exonol Pharmaceuticals Pvt. Ltd. All rights reserved. &nbsp; <a class="pp" href="privacy-policy.html">Privacy policy</a></span>' +
         '<button class="to-top" type="button">Back to top <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></b></button></div>' +
     '</div></div></footer>';
   }
