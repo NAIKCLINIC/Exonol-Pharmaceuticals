@@ -27,9 +27,9 @@
     { k: /(medicine|product|brand|portfolio|range|tablet|capsule)/i,
       a: `Our available brands are EXOZINE 5mg Tablets, EXZOLE-SB 130mg Capsules and EDOX-LB Capsules. ${link('medicines.html', 'Browse medicines')}` },
     { k: /(stockist|distributor|dealer|where.*(buy|get)|lucknow|availab|wholesale)/i,
-      a: `Our registered stockists in Lucknow are <b>Adapt Healthcare Pvt. Ltd.</b> (Chowk) and <b>Adapt Pharma</b> (Aminabad). ${link('company.html#business', 'See addresses and phone numbers')}` },
+      a: `Our registered stockists in Lucknow are <b>Adapt Pharma</b> (two addresses: Aminabad and Chowk) and <b>Pharma World</b> (Aminabad). ${link('company.html#business', 'See addresses and phone numbers')}` },
     { k: /(order|e-?pharmacy|online|deliver|purchase|buy)/i,
-      a: `You can order Exonol medicines on our E-Pharmacy with a valid prescription. ${link(STORE, 'Open E-Pharmacy')}` },
+      a: `You can get Exonol medicines from your chemist or our registered stockists, with a valid prescription. ${link('company.html#business', 'See our stockists')}` },
     { k: /(international|export|partner|collaborat|distribution|cphi|iphex|overseas|global)/i,
       a: `We welcome partnerships in India and abroad. We visited CPHI India 2026 and iPHEX 2026, and you can reach the team directly. ${link('international.html#partner', 'Partner with us')} · ${link(WA, 'WhatsApp us')}` },
     { k: /(career|job|vacanc|hiring|opening|cv|resume|intern|work (with|for|at))/i,
@@ -39,9 +39,9 @@
     { k: /(profile|brochure|pdf|deck)/i,
       a: `You can download our company profile from the Company page. ${link('company.html', 'Go to Company')}` },
     { k: /(about|company|who are you|exonol|name|exon|mission|vision|value)/i,
-      a: `Exonol Pharmaceuticals Pvt. Ltd. is a Mumbai-based company making patient-focused, high-quality medicines. Our name comes from the Exon — the part of DNA that does the work. ${link('company.html', 'About the company')}` },
+      a: `Exonol Pharmaceuticals Pvt. Ltd. is an Indian pharmaceutical company working from Lucknow, with its registered office in Mumbai. Our name comes from the Exon — the part of DNA that does the work. ${link('company.html', 'About the company')}` },
     { k: /(contact|phone|call|email|mail|address|office|reach|whatsapp|number)/i,
-      a: `Call ${link('tel:' + (EX.tel || '+917393044779'), PHONE)}, email ${link('mailto:' + EMAIL, EMAIL)} or ${link(WA, 'chat on WhatsApp')}. Our head office is at WeWork Enam Sambhav, BKC, Mumbai.` },
+      a: `Call ${link('tel:' + (EX.tel || '+917393044779'), PHONE)}, email ${link('mailto:' + EMAIL, EMAIL)} or ${link(WA, 'chat on WhatsApp')}. Our team works from Lucknow; our registered office is in BKC, Mumbai.` },
     { k: /(thank|thanks|great|ok|okay|bye)/i,
       a: `You’re welcome! Anything else I can help with?` }
   ];

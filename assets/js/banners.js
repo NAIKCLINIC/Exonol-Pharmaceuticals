@@ -369,7 +369,7 @@
       ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(hx, hy, 26, 0, 6.283); ctx.fill();
       ctx.fillStyle = '#82BD41'; ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 6.283); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx, hy, 3, 0, 6.283); ctx.fill();
-      if (w >= 560) label(hx, hy, 'India', 'HQ · Mumbai', true);
+      if (w >= 560) label(hx, hy, 'India', 'Home market', true);
     }
     runner(host, frame, 4.2);
     host.classList.add('ready');

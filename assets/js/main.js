@@ -126,11 +126,6 @@
       f.reset();
     });
   });
-  $$('form[data-news]').forEach(f => f.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const b = $('button', f); b.textContent = 'Subscribed ✓';
-    setTimeout(() => { b.textContent = 'Subscribe'; f.reset(); }, 2600);
-  }));
 
   /* ---------- Back to top & year ---------- */
   $$('.to-top').forEach(b => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
