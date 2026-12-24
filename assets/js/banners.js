@@ -284,6 +284,16 @@
     const ctx = c.getContext('2d');
     const base = document.createElement('canvas'), bctx = base.getContext('2d');
     let w = 0, h = 0, dpr = 1, s = 1, ox = 0, oy = 0;
+    /* places taken by the heading, text and buttons, so that no country name sits behind them */
+    let busy = [], busyAt = -1;
+    function findBusy(t) {
+      if (busyAt >= 0 && t - busyAt < 1) return; busyAt = t;
+      const card = host.closest('.hero-card'), o = host.getBoundingClientRect(); if (!card) return;
+      busy = [...card.querySelectorAll('h1 .line > span, .crumbs, .hero-side p, .hero-ctas a')].map(el => {
+        const rg = document.createRange(); rg.selectNodeContents(el); const q = el.matches('a') ? el.getBoundingClientRect() : rg.getBoundingClientRect();
+        return [q.left - o.left - 6, q.top - o.top - 4, q.right - o.left + 6, q.bottom - o.top + 4];
+      });
+    }
     const X = x => ox + x * s, Y = y => oy + y * s;
 
     function size() {
@@ -313,7 +323,8 @@
     function label(x, y, txt, sub, hub) {
       ctx.font = '600 ' + (hub ? 13 : 12) + 'px "Work Sans",system-ui,sans-serif';
       const tw = ctx.measureText(txt).width, sw = sub ? (ctx.font = '500 11px "Work Sans",system-ui,sans-serif', ctx.measureText(sub).width + 8) : 0;
-      const bw = tw + sw + 20, bh = 24, bx = x + 12, by = y - bh - 8;
+      const bw = tw + sw + 20, bh = 24, bx = x + 12, by = y - bh - 8 < 92 ? y + 12 : y - bh - 8;
+      if (busy.some(q => bx < q[2] && bx + bw > q[0] && by < q[3] && by + bh > q[1])) return;
       ctx.fillStyle = hub ? 'rgba(130,189,65,.95)' : 'rgba(4,22,34,.78)';
       ctx.strokeStyle = hub ? 'transparent' : 'rgba(130,189,65,.5)';
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 12) : ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.stroke();
@@ -333,6 +344,7 @@
       const sx = ((t * 160) % (MAP.W + 600)) - 300, rr = Math.max(1, MAP.STEP * s * .22);
       for (const p of LAND) { const d = Math.abs(p[0] - sx); if (d < 90) { ctx.fillStyle = 'rgba(200,232,255,' + (.45 * (1 - d / 90)).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), rr, 0, 6.283); ctx.fill(); } }
 
+      findBusy(t);
       const hx = X(PT.hub[0]), hy = Y(PT.hub[1]);
       ROUTES.forEach((r, i) => {
         const grow = easeOut(seg(t, .4 + i * .3, 1.8 + i * .3));
