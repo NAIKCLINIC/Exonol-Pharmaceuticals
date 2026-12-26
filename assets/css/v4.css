@@ -396,3 +396,8 @@ html.hcp-locked main,html.hcp-locked .site-footer,html.hcp-locked footer{filter:
 .st .st-2{margin-top:14px;padding-top:14px;border-top:1px solid var(--line,#E3E8EA)}
 .st-grid{grid-template-columns:1fr 1fr}
 @media (max-width:640px){.st-grid{grid-template-columns:1fr}}
+
+/* Small fixes after the site check (24 Dec 2026) */
+.hours div{gap:16px}.hours b{text-align:right;min-width:0}
+@media(max-width:640px){.c-info a{gap:12px;padding:16px 14px}.c-info a>span:last-child{min-width:0}}
+.hero-card.shade::after{background:linear-gradient(90deg,rgba(6,38,37,.88) 0%,rgba(6,38,37,.45) 50%,rgba(6,38,37,.58) 100%),linear-gradient(0deg,rgba(6,38,37,.75),transparent 60%)}
