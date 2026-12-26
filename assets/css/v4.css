@@ -410,3 +410,7 @@ html.hcp-locked main,html.hcp-locked .site-footer,html.hcp-locked footer{filter:
 .legal .box{background:#fff;border-radius:var(--radius-sm);padding:22px 26px;margin-top:18px}.legal .box p:last-child{margin:0}
 .legal table{width:100%;border-collapse:collapse;margin:8px 0 18px}.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}.legal th{font-weight:600}
 @media(max-width:640px){.legal table,.legal tbody,.legal tr,.legal td{display:block;width:100%}.legal thead{display:none}.legal tr{padding:12px 0;border-bottom:1px solid var(--line)}.legal td{border:0;padding:0 0 4px}.legal td:first-child{font-weight:600}}
+/* Small fixes after the site check (24 Dec 2026) */
+.hours div{gap:16px}.hours b{text-align:right;min-width:0}
+@media(max-width:640px){.c-info a{gap:12px;padding:16px 14px}.c-info a>span:last-child{min-width:0}}
+.hero-card.shade::after{background:linear-gradient(90deg,rgba(6,38,37,.88) 0%,rgba(6,38,37,.45) 50%,rgba(6,38,37,.58) 100%),linear-gradient(0deg,rgba(6,38,37,.75),transparent 60%)}
